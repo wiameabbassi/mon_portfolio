@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon Portfolio Simple</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: pink;
+        }
+        .header {
+            background-color: hotpink;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .section {
+            background-color: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+        .navbar {
+            background-color: hotpink ;
+        }
+        
+        #messageSucces {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 9999;
+            background-color: #28a745; 
+            color: white; 
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            border-bottom: 2px solid #1e7e34;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .projet-lien {
+            color: #ff4081;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .projet-lien:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="messageSucces">
+        ✅ Message envoyé avec succès !
+    </div>
+
+    <nav class="navbar navbar-expand navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Mon Portfolio</a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="#projets">Projets</a>
+                <a class="nav-link" href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="header">
+        <h1>Coucou ! Je suis étudiante</h1>
+        <p>Bienvenue sur mon premier site web de 1ère année.</p>
+    </div>
+
+    <div class="container">
+        
+        <div class="section text-center">
+            <button id="btnToggle" class="btn btn-info">Voir/Cacher Projets</button>
+            <button id="btnAnimation" class="btn btn-warning">Effet Compétences</button>
+        </div>
+
+        <div id="sectionCompetences" class="section">
+            <h2>Mes Compétences</h2>
+            <ul>
+                <li>HTML et CSS</li>
+                <li>Bootstrap</li>
+                <li>jQuery</li>
+            </ul>
+        </div>
+
+        <div id="sectionProjets" class="section">
+            <h2>Mes Projets</h2>
+            <p>- Site de cuisine</p>
+            <p>- Petit jeu interactif</p>
+            <p>- <a href="file:///C:/Users/pc/Documents/Mon_cv.html" target="_blank" class="projet-lien">Mon cv</a></p>
+        </div>
+
+        <div id="contact" class="section">
+            <h2>Me Contacter</h2>
+            <form id="formContact">
+                <div class="mb-2">
+                    <label>Nom :</label>
+                    <input type="text" id="nom" class="form-control">
+                </div>
+                <div class="mb-2">
+                    <label>Email :</label>
+                    <input type="email" id="email" class="form-control">
+                </div>
+                <div class="mb-2">
+                    <label>Message :</label>
+                    <textarea id="message" class="form-control"></textarea>
+                </div>
+                <button type="button" id="btnEnvoyer" class="btn btn-primary w-100">Envoyer</button>
+            </form>
+        </div>
+
+    </div>
+
+    <footer class="text-center p-4">
+        <p>&copy; 2026 - Mon Travail Pratique</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+
+            $("#btnEnvoyer").click(function() {
+                var n = $("#nom").val();
+                var e = $("#email").val();
+                var m = $("#message").val();
+
+                if (n == "" || e == "" || m == "") {
+                    alert("Remplir tous les champs !");
+                } else {
+                    $("#messageSucces").slideDown().delay(3000).slideUp();
+                    
+                    $("#nom").val("");
+                    $("#email").val("");
+                    $("#message").val("");
+                }
+            });
+
+            $("#btnToggle").click(function() {
+                $("#sectionProjets").toggle();
+            });
+
+            $("#btnAnimation").click(function() {
+                $("#sectionCompetences").fadeToggle();
+            });
+
+        });
+    </script>
+</body>
+</html>
